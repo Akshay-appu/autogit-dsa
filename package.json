@@ -1,0 +1,119 @@
+{
+  "name": "autogit-dsa",
+  "displayName": "AutoGit DSA",
+  "description": "Organize DSA practice links (LeetCode, GeeksforGeeks, HackerRank), scaffold solution files in VS Code, track progress, and auto-sync to GitHub on Ctrl+S with AutoGit Sync.",
+  "version": "0.1.0",
+  "publisher": "AkshayKumarKN",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Akshay-appu/autogit-dsa"
+  },
+  "keywords": [
+    "dsa",
+    "leetcode",
+    "geeksforgeeks",
+    "hackerrank",
+    "interview",
+    "github",
+    "autogit"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Education",
+    "Other"
+  ],
+  "extensionPack": [
+    "AkshayKumarKN.autogit-sync"
+  ],
+  "activationEvents": [
+    "onUri"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "autogit-dsa-container",
+          "title": "AutoGit DSA",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "autogit-dsa-container": [
+        {
+          "id": "autogitDsaProblems",
+          "name": "DSA Practice Hub"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "autogit-dsa.openProblem",
+        "title": "AutoGit DSA: Open Problem Workspace"
+      },
+      {
+        "command": "autogit-dsa.openExternal",
+        "title": "Open Problem on Website",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "autogit-dsa.toggleStatus",
+        "title": "Cycle Status (Todo / Solved / Revise)",
+        "icon": "$(check)"
+      },
+      {
+        "command": "autogit-dsa.addCustom",
+        "title": "Add Custom Problem Link",
+        "icon": "$(add)"
+      },
+      {
+        "command": "autogit-dsa.setLanguage",
+        "title": "Set Default Coding Language",
+        "icon": "$(code)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "autogit-dsa.addCustom",
+          "when": "view == autogitDsaProblems",
+          "group": "navigation@1"
+        },
+        {
+          "command": "autogit-dsa.setLanguage",
+          "when": "view == autogitDsaProblems",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "autogit-dsa.openExternal",
+          "when": "view == autogitDsaProblems && viewItem == problem",
+          "group": "inline@1"
+        },
+        {
+          "command": "autogit-dsa.toggleStatus",
+          "when": "view == autogitDsaProblems && viewItem == problem",
+          "group": "inline@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "check-types": "tsc --noEmit",
+    "compile": "npm run check-types && node esbuild.js",
+    "package": "npm run check-types && node esbuild.js --production"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.4.0"
+  }
+}
